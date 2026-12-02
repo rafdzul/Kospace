@@ -3,6 +3,7 @@ package com.example.kospace.data.repository
 import com.example.kospace.data.model.ItemKulkas
 import com.example.kospace.data.remote.SupabaseClient
 import io.github.jan.supabase.postgrest.from
+import io.github.jan.supabase.storage.storage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +20,7 @@ object SupabaseKulkasRepository : KulkasRepository {
         refresh()
     }
 
-    fun refresh() {
+    override fun refresh() {
         scope.launch {
             try {
                 val result = SupabaseClient.client
@@ -57,5 +58,13 @@ object SupabaseKulkasRepository : KulkasRepository {
                 e.printStackTrace()
             }
         }
+    }
+
+    override suspend fun uploadFotoKulkas(bytes: ByteArray, fileName: String): String {
+        val bucket = SupabaseClient.client.storage.from("kulkas")
+        bucket.upload(fileName, bytes) {
+            upsert = true
+        }
+        return bucket.publicUrl(fileName)
     }
 }

@@ -211,16 +211,47 @@ fun IbuKosBerandaScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         // Laporan Kerusakan Terbaru
-        Text(
-            text = "Laporan Kerusakan Terbaru",
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = TextPrimary,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Laporan Kerusakan Terbaru",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            )
 
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            kerusakanList.take(3).forEach { report ->
+            Text(
+                text = "Lihat Semua >",
+                fontSize = 12.sp,
+                color = PrimaryBlue,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable { onNavigateToPenindakan() }
+            )
+        }
+
+        if (kerusakanList.isEmpty()) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToPenindakan() }
+            ) {
+                Text(
+                    text = "Semua laporan kerusakan sudah selesai ditangani.",
+                    fontSize = 12.sp,
+                    color = TextSecondary,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                kerusakanList.take(5).forEach { report ->
                 Card(
                     colors = CardDefaults.cardColors(containerColor = Color.White),
                     shape = RoundedCornerShape(12.dp),
@@ -272,6 +303,7 @@ fun IbuKosBerandaScreen(
                     }
                 }
             }
+        }
         }
     }
 }

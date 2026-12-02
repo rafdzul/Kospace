@@ -22,11 +22,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kospace.data.model.PembayaranKos
+import com.example.kospace.ui.components.BuktiTransferDialog
 import com.example.kospace.ui.components.KospaceTopBar
 import com.example.kospace.ui.components.StatusSewaPagerCard
 import com.example.kospace.ui.theme.*
-import java.text.NumberFormat
-import java.util.Locale
 
 @Composable
 fun IbuKosDetailPenghuniScreen(
@@ -39,7 +38,6 @@ fun IbuKosDetailPenghuniScreen(
 
     val tenant = penghuniList.find { it.id == memberId }
     var selectedProofPayment by remember { mutableStateOf<PembayaranKos?>(null) }
-    val rupiahFormatter = remember { NumberFormat.getCurrencyInstance(Locale("id", "ID")) }
 
     LaunchedEffect(Unit) {
         viewModel.refresh()
@@ -178,53 +176,9 @@ fun IbuKosDetailPenghuniScreen(
     }
 
     selectedProofPayment?.let { payment ->
-        AlertDialog(
-            onDismissRequest = { selectedProofPayment = null },
-            title = { Text("Bukti Transfer ${payment.monthPeriod}") },
-            text = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "Nominal: ${rupiahFormatter.format(payment.amount)}",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = PrimaryBlue
-                    )
-                    Text(
-                        text = "Tanggal Bayar: ${payment.paymentDate}",
-                        fontSize = 12.sp,
-                        color = TextSecondary
-                    )
-                    if (!payment.note.isNullOrBlank()) {
-                        Text(
-                            text = "Catatan: ${payment.note}",
-                            fontSize = 12.sp,
-                            color = TextSecondary
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(180.dp)
-                            .background(SurfaceLightBlue, RoundedCornerShape(8.dp)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "[ Bukti Transfer: ${payment.proofImageUrl ?: "Resi Transfer"} ]",
-                            fontSize = 12.sp,
-                            color = TextSecondary
-                        )
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { selectedProofPayment = null }) {
-                    Text("Tutup")
-                }
-            }
+        BuktiTransferDialog(
+            payment = payment,
+            onDismiss = { selectedProofPayment = null }
         )
     }
 }

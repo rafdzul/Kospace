@@ -33,14 +33,31 @@ class AnakKosBerandaViewModel(
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
-    val myActiveReport: StateFlow<LaporanKerusakan?> = kerusakanRepository.laporanList
-        .map { list -> list.firstOrNull { it.status != "Selesai" } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+    val myRecentReports: StateFlow<List<LaporanKerusakan>> = combine(
+        kerusakanRepository.laporanList,
+        authRepository.currentUser
+    ) { list, user ->
+        if (user == null) emptyList()
+        else list
+            .filter { it.tenantId == user.id && !it.status.equals("Selesai", ignoreCase = true) }
+            .reversed()
+            .sortedByDescending { it.id.toLongOrNull() ?: 0L }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val myFridgeItems: StateFlow<List<ItemKulkas>> = combine(
         kulkasRepository.items,
         authRepository.currentUser
     ) { items, user ->
-        items.filter { it.ownerId == user?.id }
+        if (user == null) emptyList()
+        else items
+            .filter { it.ownerId == user.id }
+            .reversed()
+            .sortedByDescending { it.id.removePrefix("k_").toLongOrNull() ?: 0L }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun refresh() {
+        pembayaranRepository.refresh()
+        kerusakanRepository.refresh()
+        kulkasRepository.refresh()
+    }
 }

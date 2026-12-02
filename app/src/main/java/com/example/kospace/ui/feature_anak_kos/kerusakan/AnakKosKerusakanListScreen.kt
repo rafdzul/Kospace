@@ -34,6 +34,10 @@ fun AnakKosKerusakanListScreen(
     val selectedFilter by viewModel.selectedFilter.collectAsStateWithLifecycle()
     val filteredList by viewModel.filteredList.collectAsStateWithLifecycle()
 
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+    }
+
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(

@@ -15,6 +15,12 @@ class IbuKosBerandaViewModel(
 
     val currentUser: StateFlow<User?> = authRepository.currentUser
     val kerusakanList: StateFlow<List<LaporanKerusakan>> = kerusakanRepository.laporanList
+        .map { list ->
+            list.filter { !it.status.equals("Selesai", ignoreCase = true) }
+                .reversed()
+                .sortedByDescending { it.id.toLongOrNull() ?: 0L }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val penghuniList: StateFlow<List<User>> = anakKosRepository.penghuniAktif
     val pendingList: StateFlow<List<User>> = anakKosRepository.pengajuanPending
 
@@ -24,5 +30,6 @@ class IbuKosBerandaViewModel(
 
     fun refresh() {
         anakKosRepository.refresh()
+        kerusakanRepository.refresh()
     }
 }

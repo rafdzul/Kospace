@@ -39,7 +39,7 @@ object AnakKosTambahKulkasRoute
 object AnakKosPembayaranRoute
 
 @Serializable
-data class AnakKosBayarTagihanRoute(val bulan: String = "November 2026", val nominal: Double = 1500000.0)
+data class AnakKosBayarTagihanRoute(val bulan: String = "", val nominal: Double = 0.0)
 
 // ===== NAVIGASI IBU KOS =====
 @Serializable

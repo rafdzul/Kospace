@@ -32,13 +32,15 @@ object SupabaseAnakKosRepository : AnakKosRepository {
             try {
                 val allUsers = SupabaseClient.client
                     .from("users")
-                    .select {
-                        filter { eq("role", "ANAK_KOS") }
-                    }
+                    .select()
                     .decodeList<User>()
 
-                _penghuniAktif.value = allUsers.filter { it.statusPenghuni.equals("Aktif", ignoreCase = true) }
-                _pengajuanPending.value = allUsers.filter { it.statusPenghuni.equals("Pending", ignoreCase = true) }
+                _penghuniAktif.value = allUsers.filter {
+                    it.role == "ANAK_KOS" && it.statusPenghuni.equals("Aktif", ignoreCase = true)
+                }
+                _pengajuanPending.value = allUsers.filter {
+                    it.statusPenghuni.equals("Pending", ignoreCase = true)
+                }
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -49,7 +51,9 @@ object SupabaseAnakKosRepository : AnakKosRepository {
         val target = _pengajuanPending.value.find { it.id == userId }
         if (target != null) {
             _pengajuanPending.update { list -> list.filterNot { it.id == userId } }
-            _penghuniAktif.update { list -> list + target.copy(statusPenghuni = "Aktif") }
+            if (target.role == "ANAK_KOS") {
+                _penghuniAktif.update { list -> list + target.copy(statusPenghuni = "Aktif") }
+            }
         }
         scope.launch {
             try {
@@ -58,7 +62,7 @@ object SupabaseAnakKosRepository : AnakKosRepository {
                 ) {
                     filter { eq("id", userId) }
                 }
-                if (target != null) {
+                if (target != null && target.role == "ANAK_KOS") {
                     val now = LocalDate.now()
                     val currentMonthLabel = MonthPeriodHelper.fullMonthYear(now.monthValue, now.year)
                     val alreadyPaid = SupabasePembayaranRepository.riwayatPembayaran.value.any { p ->

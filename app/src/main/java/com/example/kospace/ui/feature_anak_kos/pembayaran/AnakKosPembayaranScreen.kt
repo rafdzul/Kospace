@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.kospace.data.model.MonthPeriodHelper
+import com.example.kospace.data.model.PembayaranKos
+import com.example.kospace.ui.components.BuktiTransferDialog
 import com.example.kospace.ui.components.StatusBadge
 import com.example.kospace.ui.components.StatusSewaPagerCard
 import com.example.kospace.ui.theme.*
@@ -30,7 +32,7 @@ fun AnakKosPembayaranScreen(
 ) {
     val riwayatPembayaran by viewModel.riwayatPembayaran.collectAsStateWithLifecycle()
 
-    var showProofDialog by remember { mutableStateOf<String?>(null) }
+    var showProofPayment by remember { mutableStateOf<PembayaranKos?>(null) }
     val rupiahFormatter = remember { NumberFormat.getCurrencyInstance(Locale("id", "ID")) }
 
     LaunchedEffect(Unit) {
@@ -68,8 +70,10 @@ fun AnakKosPembayaranScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 val upcomingMonths = remember { MonthPeriodHelper.generateUpcomingMonths(18) }
-                val firstUnpaid = upcomingMonths.firstOrNull { opt ->
-                    !viewModel.isMonthYearPaid(opt.monthNumber, opt.year)
+                val firstUnpaid = remember(riwayatPembayaran, upcomingMonths) {
+                    upcomingMonths.firstOrNull { opt ->
+                        !MonthPeriodHelper.isMonthPaidInPayments(riwayatPembayaran, opt.monthNumber, opt.year)
+                    }
                 }
 
                 Button(
@@ -104,61 +108,75 @@ fun AnakKosPembayaranScreen(
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
-        // riwayatPembayaran sudah di-sort descending dari ViewModel
-        LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        ) {
-            items(riwayatPembayaran, key = { it.id }) { item ->
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = item.monthPeriod,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 15.sp,
-                                color = TextPrimary
-                            )
-                            StatusBadge(status = item.status)
-                        }
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column {
+        if (riwayatPembayaran.isEmpty()) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Belum ada riwayat pembayaran.",
+                    fontSize = 13.sp,
+                    color = TextSecondary,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        } else {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
+                items(riwayatPembayaran, key = { it.id }) { item ->
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 Text(
-                                    text = rupiahFormatter.format(item.amount),
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = PrimaryBlue
+                                    text = item.monthPeriod,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = TextPrimary
                                 )
-                                Text(
-                                    text = "Tanggal: ${item.paymentDate}",
-                                    fontSize = 11.sp,
-                                    color = TextSecondary
-                                )
+                                StatusBadge(status = item.status)
                             }
 
-                            OutlinedButton(
-                                onClick = { showProofDialog = item.monthPeriod },
-                                shape = RoundedCornerShape(8.dp),
-                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                            Spacer(modifier = Modifier.height(6.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text("Lihat Bukti", fontSize = 11.sp)
+                                Column {
+                                    Text(
+                                        text = rupiahFormatter.format(item.amount),
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = PrimaryBlue
+                                    )
+                                    Text(
+                                        text = "Tanggal: ${item.paymentDate}",
+                                        fontSize = 11.sp,
+                                        color = TextSecondary
+                                    )
+                                }
+
+                                OutlinedButton(
+                                    onClick = { showProofPayment = item },
+                                    shape = RoundedCornerShape(8.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                ) {
+                                    Text("Lihat Bukti", fontSize = 11.sp)
+                                }
                             }
                         }
                     }
@@ -167,32 +185,10 @@ fun AnakKosPembayaranScreen(
         }
     }
 
-    if (showProofDialog != null) {
-        AlertDialog(
-            onDismissRequest = { showProofDialog = null },
-            title = { Text("Bukti Transfer ${showProofDialog}") },
-            text = {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(180.dp)
-                            .background(SurfaceLightBlue, RoundedCornerShape(8.dp)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "[ Simulasi Foto Bukti Transfer Resi BCA ]",
-                            fontSize = 12.sp,
-                            color = TextSecondary
-                        )
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showProofDialog = null }) {
-                    Text("Tutup")
-                }
-            }
+    showProofPayment?.let { payment ->
+        BuktiTransferDialog(
+            payment = payment,
+            onDismiss = { showProofPayment = null }
         )
     }
 }

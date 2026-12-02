@@ -38,7 +38,7 @@ fun IbuKosKonfirmasiPendaftaranScreen(
     Scaffold(
         topBar = {
             KospaceTopBar(
-                title = "Konfirmasi Pendaftaran Penghuni",
+                title = "Konfirmasi Pendaftaran",
                 onBackClick = onBackClick
             )
         }
@@ -98,7 +98,11 @@ fun IbuKosKonfirmasiPendaftaranScreen(
                                             color = TextPrimary
                                         )
                                         Text(
-                                            text = "Mengajukan: ${user.roomNumber ?: "Kamar Baru"}",
+                                            text = if (user.isIbuKos) {
+                                                "Mengajukan: Akun Pengelola / Ibu Kos"
+                                            } else {
+                                                "Mengajukan: ${user.roomNumber ?: "Kamar Baru"}"
+                                            },
                                             fontSize = 12.sp,
                                             color = PrimaryBlue,
                                             fontWeight = FontWeight.SemiBold

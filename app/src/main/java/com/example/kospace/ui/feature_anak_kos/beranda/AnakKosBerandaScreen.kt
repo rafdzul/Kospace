@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.kospace.data.model.MonthPeriodHelper
 import com.example.kospace.ui.components.StatusBadge
 import com.example.kospace.ui.theme.*
 
@@ -32,8 +33,12 @@ fun AnakKosBerandaScreen(
 ) {
     val user by viewModel.currentUser.collectAsStateWithLifecycle()
     val currentMonthPaid by viewModel.isCurrentMonthPaid.collectAsStateWithLifecycle()
-    val myActiveReport by viewModel.myActiveReport.collectAsStateWithLifecycle()
+    val myRecentReports by viewModel.myRecentReports.collectAsStateWithLifecycle()
     val myFridgeItems by viewModel.myFridgeItems.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.refresh()
+    }
 
     Column(
         modifier = Modifier
@@ -91,8 +96,12 @@ fun AnakKosBerandaScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        val currentMonthLabel = MonthPeriodHelper.fullMonthYear(
+                            MonthPeriodHelper.currentMonthNumber(),
+                            MonthPeriodHelper.currentYear()
+                        )
                         Text(
-                            text = "November 2026",
+                            text = currentMonthLabel,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -120,56 +129,58 @@ fun AnakKosBerandaScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         // Quick Access / Active Feature Overview
-        Text(
-            text = "Laporan Kerusakan Terkini",
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = TextPrimary,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { onNavigateToKerusakan() }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
+            Text(
+                text = "Laporan Kerusakan Terkini",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextPrimary
+            )
+
+            Text(
+                text = "Lihat Semua >",
+                fontSize = 12.sp,
+                color = PrimaryBlue,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable { onNavigateToKerusakan() }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        if (myRecentReports.isEmpty()) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically
+                    .clickable { onNavigateToKerusakan() }
             ) {
-                Icon(
-                    imageVector = Icons.Default.Build,
-                    contentDescription = null,
-                    tint = PrimaryBlue,
+                Row(
                     modifier = Modifier
-                        .size(40.dp)
-                        .background(SurfaceLightBlue, CircleShape)
-                        .padding(8.dp)
-                )
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Build,
+                        contentDescription = null,
+                        tint = PrimaryBlue,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(SurfaceLightBlue, CircleShape)
+                            .padding(8.dp)
+                    )
 
-                Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
 
-                val activeReport = myActiveReport
-                Column(modifier = Modifier.weight(1f)) {
-                    if (activeReport != null) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = activeReport.title,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            color = TextPrimary
-                        )
-                        Text(
-                            text = activeReport.categoryLocation,
-                            fontSize = 12.sp,
-                            color = TextSecondary
-                        )
-                    } else {
-                        Text(
-                            text = "Tidak Ada Laporan Aktif",
+                            text = "Tidak Ada Laporan",
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                             color = TextPrimary
@@ -180,16 +191,59 @@ fun AnakKosBerandaScreen(
                             color = TextSecondary
                         )
                     }
-                }
 
-                if (activeReport != null) {
-                    StatusBadge(status = activeReport.status)
-                } else {
                     Icon(
                         imageVector = Icons.Default.ChevronRight,
                         contentDescription = null,
                         tint = TextSecondary
                     )
+                }
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                myRecentReports.take(3).forEach { report ->
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onNavigateToKerusakan() }
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Build,
+                                contentDescription = null,
+                                tint = PrimaryBlue,
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .background(SurfaceLightBlue, CircleShape)
+                                    .padding(8.dp)
+                            )
+
+                            Spacer(modifier = Modifier.width(12.dp))
+
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = report.title,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 14.sp,
+                                    color = TextPrimary
+                                )
+                                Text(
+                                    text = "${report.categoryLocation} • ${report.reportDate}",
+                                    fontSize = 11.sp,
+                                    color = TextSecondary
+                                )
+                            }
+
+                            StatusBadge(status = report.status)
+                        }
+                    }
                 }
             }
         }
@@ -235,7 +289,7 @@ fun AnakKosBerandaScreen(
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                myFridgeItems.take(2).forEach { item ->
+                myFridgeItems.take(3).forEach { item ->
                     Card(
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         shape = RoundedCornerShape(12.dp),

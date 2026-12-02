@@ -106,7 +106,8 @@ object SupabaseAuthRepository : AuthRepository {
     }
 
     override fun register(name: String, email: String, phone: String, roomNumber: String?, role: String) {
-        val status = if (role == "ANAK_KOS") "Pending" else "Aktif"
+        // Semua pendaftar baru (ANAK_KOS maupun IBU_KOS) berstatus Pending hingga disetujui Ibu Kos
+        val status = "Pending"
         val newUser = User(
             id = "u_${System.currentTimeMillis()}",
             name = name,
@@ -118,12 +119,7 @@ object SupabaseAuthRepository : AuthRepository {
             statusPenghuni = status
         )
 
-        // Hanya izinkan masuk ke sesi aplikasi jika status sudah Aktif (bukan Pending)
-        if (status.equals("Aktif", ignoreCase = true)) {
-            _currentUser.value = newUser
-        } else {
-            _currentUser.value = null
-        }
+        _currentUser.value = null
 
         scope.launch {
             try {

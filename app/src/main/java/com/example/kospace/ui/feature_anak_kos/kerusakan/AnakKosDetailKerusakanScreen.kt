@@ -1,6 +1,7 @@
 package com.example.kospace.ui.feature_anak_kos.kerusakan
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -10,11 +11,16 @@ import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil.compose.AsyncImage
 import com.example.kospace.ui.components.KospaceTopBar
 import com.example.kospace.ui.components.StatusBadge
 import com.example.kospace.ui.theme.*
@@ -27,6 +33,7 @@ fun AnakKosDetailKerusakanScreen(
 ) {
     val laporanList by viewModel.laporanList.collectAsStateWithLifecycle()
     val report = laporanList.find { it.id == reportId }
+    var showPhotoModal by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -100,18 +107,43 @@ fun AnakKosDetailKerusakanScreen(
 
                         Spacer(modifier = Modifier.height(16.dp))
 
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(140.dp)
-                                .background(SurfaceLightBlue, RoundedCornerShape(10.dp)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "[ Foto Lampiran Kerusakan Fasilitas ]",
-                                fontSize = 12.sp,
-                                color = TextSecondary
+                        val imageUrl = report.imageUrl
+                        val hasRealImage = !imageUrl.isNullOrBlank() && (
+                            imageUrl.startsWith("http", ignoreCase = true) ||
+                                imageUrl.startsWith("content://", ignoreCase = true) ||
+                                imageUrl.startsWith("file://", ignoreCase = true)
                             )
+                        if (hasRealImage) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(210.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(Color(0xFF12161F))
+                                    .clickable { showPhotoModal = true },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                AsyncImage(
+                                    model = imageUrl,
+                                    contentDescription = "Foto Kerusakan ${report.title}",
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+                        } else {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(140.dp)
+                                    .background(SurfaceLightBlue, RoundedCornerShape(10.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "[ Tidak ada foto lampiran ]",
+                                    fontSize = 12.sp,
+                                    color = TextSecondary
+                                )
+                            }
                         }
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -189,6 +221,55 @@ fun AnakKosDetailKerusakanScreen(
                                 Text("Batalkan Laporan Ini")
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showPhotoModal && !report?.imageUrl.isNullOrBlank()) {
+        Dialog(
+            onDismissRequest = { showPhotoModal = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                shape = RoundedCornerShape(20.dp),
+                modifier = Modifier
+                    .fillMaxWidth(0.92f)
+                    .wrapContentHeight()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        text = report?.title ?: "Foto Kerusakan",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary,
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 260.dp, max = 460.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color(0xFF12161F)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AsyncImage(
+                            model = report?.imageUrl,
+                            contentDescription = "Foto Kerusakan Penuh",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Button(
+                        onClick = { showPhotoModal = false },
+                        colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Tutup", fontWeight = FontWeight.Bold)
                     }
                 }
             }

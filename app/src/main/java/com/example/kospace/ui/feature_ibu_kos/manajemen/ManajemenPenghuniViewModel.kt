@@ -2,7 +2,6 @@ package com.example.kospace.ui.feature_ibu_kos.manajemen
 
 import androidx.lifecycle.ViewModel
 import com.example.kospace.data.model.MonthPeriodHelper
-import com.example.kospace.data.model.MonthStatus
 import com.example.kospace.data.model.PembayaranKos
 import com.example.kospace.data.model.User
 import com.example.kospace.data.repository.AnakKosRepository
@@ -18,7 +17,6 @@ class ManajemenPenghuniViewModel(
 
     val penghuniAktif: StateFlow<List<User>> = anakKosRepository.penghuniAktif
     val pengajuanPending: StateFlow<List<User>> = anakKosRepository.pengajuanPending
-    val monthStatuses: StateFlow<List<MonthStatus>> = pembayaranRepository.monthStatuses
     val riwayatPembayaran: StateFlow<List<PembayaranKos>> = pembayaranRepository.riwayatPembayaran
 
     fun refresh() {

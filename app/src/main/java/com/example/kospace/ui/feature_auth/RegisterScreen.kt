@@ -191,11 +191,7 @@ fun RegisterScreen(
                                     password = password
                                 )
                                 if (ok) {
-                                    if (selectedRole == "ANAK_KOS") {
-                                        showPendingDialog = true
-                                    } else {
-                                        onRegisterSuccess(selectedRole)
-                                    }
+                                    showPendingDialog = true
                                 } else {
                                     errorMessage = "Lengkapi data form dengan benar"
                                 }
