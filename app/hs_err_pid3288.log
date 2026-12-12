@@ -1,0 +1,295 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 264241152 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3766), pid=3288, tid=26836
+#
+# JRE version:  (25.0.2) (build )
+# Java VM: OpenJDK 64-Bit Server VM (25.0.2+-15348964-b329.117, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Djava.awt.headless=true -Djava.library.path=C:\Program Files\Android\Android Studio\jbr\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\PROGRA~1\IBM\SQLLIB\BIN;C:\PROGRA~1\IBM\SQLLIB\FUNCTION;C:\PROGRA~1\IBM\SQLLIB\SAMPLES\REPL;C:\Java\jdk-1.8\bin;C:\hadoop\bin;C:\hadoop\sbin;C:\Users\asus\AppData\Local\Microsoft\WindowsApps;C:\Users\asus\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\asus\AppData\Roaming\npm;C:\Users\asus\AppData\Local\Python\bin;C:\Users\asus\AppData\Local\Programs\DockerDesktop\resources\bin;.;C:\Users\asus\AndroidStudioProjects\Kospace\app\src\testDebug\jniLibs;C:\Users\asus\AndroidStudioProjects\Kospace\app\src\test\jniLibs -Dorg.gradle.internal.worker.tmpdir=C:\Users\asus\AndroidStudioProjects\Kospace\app\build\tmp\testDebugUnitTest\work --add-opens=java.base/java.io=ALL-UNNAMED -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=ID -Duser.language=en -Duser.variant -ea worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 6'
+
+Host: 13th Gen Intel(R) Core(TM) i7-1355U, 12 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+Time: Thu Dec  3 00:14:47 2026 SE Asia Standard Time elapsed time: 0.017471 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002ac32a3e120):  JavaThread "Unknown thread" [_thread_in_vm, id=26836, stack(0x000000b2ea700000,0x000000b2ea800000) (1024K)]
+
+Stack: [0x000000b2ea700000,0x000000b2ea800000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7bd439]  (no source info available)
+V  [jvm.dll+0x78763d]  (no source info available)
+V  [jvm.dll+0xa0c885]  (no source info available)
+V  [jvm.dll+0xa0ef04]  (no source info available)
+V  [jvm.dll+0xa0f603]  (no source info available)
+V  [jvm.dll+0x309bf6]  (no source info available)
+V  [jvm.dll+0x7b9545]  (no source info available)
+V  [jvm.dll+0x7ac047]  (no source info available)
+V  [jvm.dll+0x3fdeab]  (no source info available)
+V  [jvm.dll+0x406066]  (no source info available)
+V  [jvm.dll+0x3f2516]  (no source info available)
+V  [jvm.dll+0x3f27f8]  (no source info available)
+V  [jvm.dll+0x3c7b82]  (no source info available)
+V  [jvm.dll+0x3c899e]  (no source info available)
+V  [jvm.dll+0x9d195f]  (no source info available)
+V  [jvm.dll+0x4643b2]  (no source info available)
+V  [jvm.dll+0x9b5762]  (no source info available)
+V  [jvm.dll+0x50685e]  (no source info available)
+V  [jvm.dll+0x5080e1]  (no source info available)
+C  [jli.dll+0x53d5]  (no source info available)
+C  [ucrtbase.dll+0x2cd30]  (no source info available)
+C  [KERNEL32.DLL+0x2dda7]  (no source info available)
+C  [ntdll.dll+0xc9c5c]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007fff52c7ec08, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x000002ac34d927d0 WorkerThread "GC Thread#0"                     [id=12008, stack(0x000000b2ea800000,0x000000b2ea900000) (1024K)]
+  0x000002ac34d9b0c0 ConcurrentGCThread "G1 Main Marker"            [id=9040, stack(0x000000b2ea900000,0x000000b2eaa00000) (1024K)]
+  0x000002ac34d9bc60 WorkerThread "G1 Conc#0"                       [id=15000, stack(0x000000b2eaa00000,0x000000b2eab00000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007fff522fcffa]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007fff52d04818] Heap_lock - owner thread: 0x000002ac32a3e120
+
+Heap address: 0x00000000e0000000, size: 512 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0xffffffffffffffff, Narrow klass shift: -1
+Encoding Range: [0xffffffffffffffff - 0x000000007fffffff), (2147483648 bytes)
+Klass Range:    [0x0000000000000000 - 0x0000000000000000), (0 bytes)
+Klass ID Range:  [4294967295 - 0) (1)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 10 size 36 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+Heap:
+ garbage-first heap   total reserved 524288K, committed 0K, used 0K [0x00000000e0000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x000002ac47890000,0x000002ac47990000] _byte_map_base: 0x000002ac47190000
+
+Marking Bits: (CMBitMap*) 0x000002ac34d93f70
+ Bits: [0x000002ac47990000, 0x000002ac48190000)
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.011 Loaded shared library C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff702c40000 - 0x00007ff702c4a000 	C:\Program Files\Android\Android Studio\jbr\bin\java.exe
+0x00007ff81b010000 - 0x00007ff81b27c000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff81a1d0000 - 0x00007ff81a29b000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff8183e0000 - 0x00007ff8187e9000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff8187f0000 - 0x00007ff81893c000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ff802940000 - 0x00007ff80295b000 	C:\Program Files\Android\Android Studio\jbr\bin\VCRUNTIME140.dll
+0x00007ff801890000 - 0x00007ff8018a6000 	C:\Program Files\Android\Android Studio\jbr\bin\jli.dll
+0x00007ff81a530000 - 0x00007ff81a70e000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff818ca0000 - 0x00007ff818cc7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffff6fa0000 - 0x00007ffff7231000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd\COMCTL32.dll
+0x00007ff819320000 - 0x00007ff81934b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff819850000 - 0x00007ff8198f9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff818b70000 - 0x00007ff818c99000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff8181b0000 - 0x00007ff818253000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff819810000 - 0x00007ff819841000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ff80d310000 - 0x00007ff80d31c000 	C:\Program Files\Android\Android Studio\jbr\bin\vcruntime140_1.dll
+0x00007fffda670000 - 0x00007fffda6fd000 	C:\Program Files\Android\Android Studio\jbr\bin\msvcp140.dll
+0x00007fff51f20000 - 0x00007fff52dfa000 	C:\Program Files\Android\Android Studio\jbr\bin\server\jvm.dll
+0x00007ff81a720000 - 0x00007ff81a7dc000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff819760000 - 0x00007ff819808000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff819450000 - 0x00007ff819568000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff81a3a0000 - 0x00007ff81a420000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff818020000 - 0x00007ff81807e000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ff800000000 - 0x00007ff80000b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff80b5e0000 - 0x00007ff80b616000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ff818000000 - 0x00007ff818015000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ff816e30000 - 0x00007ff816e4b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ff803a00000 - 0x00007ff803a0a000 	C:\Program Files\Android\Android Studio\jbr\bin\jimage.dll
+0x00007ff815790000 - 0x00007ff8159dc000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ff81ac20000 - 0x00007ff81afc5000 	C:\WINDOWS\System32\combase.dll
+0x00007ff81a430000 - 0x00007ff81a50a000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007fffe0520000 - 0x00007fffe055b000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ff818260000 - 0x00007ff81830c000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ff8028c0000 - 0x00007ff8028df000 	C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+0x00007ff81a7f0000 - 0x00007ff81a989000 	C:\WINDOWS\System32\ole32.dll
+0x00007ff819a10000 - 0x00007ff81a1c0000 	C:\WINDOWS\System32\SHELL32.dll
+
+JVMTI agents: none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Android\Android Studio\jbr\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.9818_none_3e071914e3359bdd;C:\Program Files\Android\Android Studio\jbr\bin\server
+
+VM Arguments:
+jvm_args: -Djava.awt.headless=true -Djava.library.path=C:\Program Files\Android\Android Studio\jbr\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\PROGRA~1\IBM\SQLLIB\BIN;C:\PROGRA~1\IBM\SQLLIB\FUNCTION;C:\PROGRA~1\IBM\SQLLIB\SAMPLES\REPL;C:\Java\jdk-1.8\bin;C:\hadoop\bin;C:\hadoop\sbin;C:\Users\asus\AppData\Local\Microsoft\WindowsApps;C:\Users\asus\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\asus\AppData\Roaming\npm;C:\Users\asus\AppData\Local\Python\bin;C:\Users\asus\AppData\Local\Programs\DockerDesktop\resources\bin;.;C:\Users\asus\AndroidStudioProjects\Kospace\app\src\testDebug\jniLibs;C:\Users\asus\AndroidStudioProjects\Kospace\app\src\test\jniLibs -Dorg.gradle.internal.worker.tmpdir=C:\Users\asus\AndroidStudioProjects\Kospace\app\build\tmp\testDebugUnitTest\work --add-opens=java.base/java.io=ALL-UNNAMED -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=ID -Duser.language=en -Duser.variant -ea 
+java_command: worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 6'
+java_class_path (initial): C:\\Users\\asus\\.gradle\\caches\\9.5.0\\workerMain\\gradle-worker.jar;C:\\Users\\asus\\AndroidStudioProjects\\Kospace\\app\\build\\tmp\\kotlin-classes\\debugUnitTest;C:\\Users\\asus\\AndroidStudioProjects\\Kospace\\app\\build\\intermediates\\java_res\\debugUnitTest\\processDebugUnitTestJavaRes\\out;C:\\Users\\asus\\AndroidStudioProjects\\Kospace\\app\\build\\intermediates\\runtime_app_classes_jar\\debug\\bundleDebugClassesToRuntimeJar\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\junit\\junit\\4.13.2\\8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12\\junit-4.13.2.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0f68df5b1dfed9791226e67a60f6e9e5\\transformed\\navigation-common-2.8.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\8edad73d961e6e3213979d1710ee61e1\\transformed\\navigation-runtime-2.8.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f26533c78a288c73be46894584e01e01\\transformed\\navigation-common-ktx-2.8.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6b44a8122dec9586d71547c3c0641cdd\\transformed\\navigation-runtime-ktx-2.8.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\bd47f0c37efc487623aa3499c7de8e79\\transformed\\navigation-compose-2.8.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f3d4493cc812d0374c01be679d6a5d57\\transformed\\material3-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3e297f8fb491e35077f6e751c363428c\\transformed\\coil-compose-2.7.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0e0689f1c957e3b52ac0396b09147510\\transformed\\coil-compose-base-2.7.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\73704fd12a0231ccf9a1934587b15e71\\transformed\\coil-2.7.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\d3069b54f5a7884788ccacc3a7d2876c\\transformed\\coil-base-2.7.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\5144fa0ac3b7e4bcdbd44c162ead9744\\transformed\\postgrest-kt-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\b60e17d17ec67d1d3fc5a8ce3b5a5d44\\transformed\\storage-kt-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\4db0d6e16055350b0d73f01903368aed\\transformed\\auth-kt-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6c42b993d50a5e045605f4e0f1eea35f\\transformed\\supabase-kt-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\8490e68768a76a1a095ef4dd3572870f\\transformed\\material-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\a8c5ceb241a5a2e4db2b37435426da8f\\transformed\\animation-core-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fb3c79d8895d69b4f1c2bb44980a3344\\transformed\\material-ripple-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6a5b76248ab8df7ff9797ead1fe88ad4\\transformed\\animation-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\70af2405bde7cd82b09b896a1f5eb483\\transformed\\foundation-layout-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\baf4bb3ce332bbcc41b29bebe999c2df\\transformed\\foundation-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3d728bc71b4ebffab08ec6da9b5ab77a\\transformed\\ui-tooling-data-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\e702229fdaf94837d29aca9c6cb09333\\transformed\\ui-unit-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\952b6787a521e9d9321294aa53acd02b\\transformed\\ui-geometry-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0258a95dbccf844727fc64ee1964f5a3\\transformed\\ui-util-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\e79e7cbdc203dbf61247786d174cb2f5\\transformed\\ui-tooling-preview-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\496e52d40288ba99044e1ef46b077b2a\\transformed\\ui-graphics-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fe59b5d83cd2fd93608a9dfc4292ddf3\\transformed\\ui-text-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\c940b6a7ef7f7b912d8680a8494955e5\\transformed\\emoji2-1.3.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6df106625cda56939d9f68f71286fb3b\\transformed\\lifecycle-process-2.8.7-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.lifecycle\\lifecycle-common-java8\\2.8.7\\2ad14aed781c4a73ed4dbb421966d408a0a06686\\lifecycle-common-java8-2.8.7.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\ab4142c291cc113158bba8e3a03163af\\transformed\\lifecycle-livedata-core-2.8.7-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0ca788ae6b95fab86bdd32ac149d1233\\transformed\\savedstate-ktx-1.2.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\189d30e8815ab152a5334ae6bdac70ef\\transformed\\savedstate-1.2.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.lifecycle\\lifecycle-common-jvm\\2.8.7\\7174a594afb73a9ad9ac9074ce78b94af3cc52a7\\lifecycle-common-jvm-2.8.7.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6958147702c4ba628772ca50672b7e45\\transformed\\lifecycle-viewmodel-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\79e551bcfd6624830b7383e0f07d20b7\\transformed\\lifecycle-runtime-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fa6fecf1629c3e915b3985773de51790\\transformed\\lifecycle-viewmodel-ktx-2.8.7-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\417d176e9a490c87dfb53006b417a70c\\transformed\\lifecycle-viewmodel-savedstate-2.8.7-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\cd4a429ed4877af13b5455989c74d91a\\transformed\\lifecycle-runtime-compose-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\89d4452ab676467ab6ec73184aff0110\\transformed\\lifecycle-runtime-ktx-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\e7824becb04a700ffb0e57ef6a5a98c0\\transformed\\lifecycle-viewmodel-compose-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\4fe1aece0e6cc45155a449298bafa7d0\\transformed\\accompanist-drawablepainter-0.32.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\721304c2752d4b1d35552e7c542f4b62\\transformed\\material-icons-extended-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\211b6be092cc74598ef4a8603c29b62b\\transformed\\material-icons-core-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\c7515e6474ed0a3a2524e684a9c9f02a\\transformed\\ui-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\cf207adf19a7b20e12fba942c6b307b7\\transformed\\ui-tooling-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\105ba030080cf60fff29cfff4df248e9\\transformed\\activity-compose-1.9.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\838f973ec64a53274de4bd0bbfc5fe01\\transformed\\activity-ktx-1.9.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\bda9c9f842e3b86acc9b879b9485d2e6\\transformed\\activity-1.9.3-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6b26fabc57e1cf336ff5ca93bf213bd7\\transformed\\autofill-1.0.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f91402c8729f3dd78347b88dd0989500\\transformed\\graphics-path-1.0.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\d371b12e773550ff530dab660a26356e\\transformed\\browser-1.8.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f64a0d4a0922e8dd1a24d6d52f1ca239\\transformed\\appcompat-resources-1.6.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\a0ae091e9da17e27d15c407ce4c0c8e8\\transformed\\vectordrawable-animated-1.1.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3d602c7ea66de35cd25f9145545921e3\\transformed\\vectordrawable-1.1.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\c5b6a20914c49fec4fcf26bcbf75d7e4\\transformed\\core-1.15.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\650fe26b6b7dc2757a4fed20995523c5\\transformed\\customview-poolingcontainer-1.0.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\00e5db1f65843be52dd2d7e1954e8b89\\transformed\\core-ktx-1.15.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-client-okhttp-jvm\\3.0.3\\1c51fcf0cba906c9ba0446acea850151da414fda\\ktor-client-okhttp-jvm-3.0.3.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fd14792cdccc08f6c42367e1c27d681a\\transformed\\interpolator-1.0.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\08b64fdff4304a51e7028f05726006c4\\transformed\\profileinstaller-1.3.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\559043cd70e4ecb5f31d6a9c4a68f9d3\\transformed\\multiplatform-settings-no-arg-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\88a15ed8b90eba61cbab9c9ef86df0de\\transformed\\startup-runtime-1.2.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\be2be7f0496a3102c730ac154d49c240\\transformed\\tracing-1.2.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\b422f451fe9da133f018e48a68023117\\transformed\\versionedparcelable-1.1.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\8bb6841947aa5dc1744f3400381c2c9a\\transformed\\runtime-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\21ba82df3beb9baccd0e48ede00ffb1f\\transformed\\runtime-saveable-release-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\be8c03b92a53f801ca0034741b6bb993\\transformed\\exifinterface-1.3.7-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\592b3e4abcb1153e3bcc58a0c5f73e22\\transformed\\core-runtime-2.2.0-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.arch.core\\core-common\\2.2.0\\5e1b8b81dfd5f52c56a8d53b18ca759c19a301f3\\core-common-2.2.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.concurrent\\concurrent-futures\\1.1.0\\50b7fb98350d5f42a4e49704b03278542293ba48\\concurrent-futures-1.1.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.collection\\collection-ktx\\1.4.4\\2ad14aed781c4a73ed4dbb421966d408a0a06686\\collection-ktx-1.4.4.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.collection\\collection-jvm\\1.4.4\\da13a7e557c430276b8cb490420effebc1398c0d\\collection-jvm-1.4.4.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\androidx.annotation\\annotation-jvm\\1.8.1\\b8a16fe526014b7941c1debaccaf9c5153692dbb\\annotation-jvm-1.8.1.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\501bda2b64f38ab36de7a57e07af7ff3\\transformed\\annotation-experimental-1.4.1-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-reflect\\2.1.10\\b6dfc50c112d7cd89b350fef16d810c77acae209\\kotlin-reflect-2.1.10.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.okhttp3\\okhttp-sse\\4.12.0\\eca9c68c54ae7fd18d465beba65d80a44e9667e4\\okhttp-sse-4.12.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.okhttp3\\okhttp\\4.12.0\\2f4525d4a200e97e1b87449c2cd9bd2e25b7e8cd\\okhttp-4.12.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib-jdk8\\1.9.0\\e000bd084353d84c9e888f6fb341dc1f5b79d948\\kotlin-stdlib-jdk8-1.9.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.okio\\okio-jvm\\3.10.2\\6a2cc3acd5a83e66075a2f6c5b0608b6043fa34c\\okio-jvm-3.10.2.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\319598baf0b366f6d28e30b3aedbf2ab\\transformed\\multiplatform-settings-coroutines-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.kotlincrypto.random\\crypto-rand-jvm\\0.5.0\\b8b43b164c3c543195a7f454f4f362fa50d766f\\crypto-rand-jvm-0.5.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib-jdk7\\1.9.0\\f320478990d05e0cfaadd74f9619fd6027adbf37\\kotlin-stdlib-jdk7-1.9.0.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f5481a3fcfbb140ae3ef4290d0631145\\transformed\\multiplatform-settings-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.kotlincrypto\\error-jvm\\0.3.0\\8e13e2a54cbe5234b6dfc0392b2875729f0dabaf\\error-jvm-0.3.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-client-content-negotiation-jvm\\3.1.1\\d299285f1f20b14a936ef3878c800d2c024dbf7a\\ktor-client-content-negotiation-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-client-core-jvm\\3.1.1\\a6c0a7d24aa20e4f804a5c6a960d5e8f2f99f1c\\ktor-client-core-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-datetime-jvm\\0.6.2\\f177b43ce53f69151797206ce762b36199692474\\kotlinx-datetime-jvm-0.6.2.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\81701c43538e4f25c5437dda5ef25d72\\transformed\\kermit-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-serialization-kotlinx-json-jvm\\3.1.1\\fcc00e37bc364e8ccb83e3fe396ce283b99ff528\\ktor-serialization-kotlinx-json-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\atomicfu-jvm\\0.27.0\\c67347bbbc14ff9f4308cee5a3d2e5bdac76da21\\atomicfu-jvm-0.27.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-coroutines-android\\1.10.1\\864006e2e42ed4d76150651c635d038a060c20a2\\kotlinx-coroutines-android-1.10.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-coroutines-slf4j\\1.10.1\\7017f76499351e14b3d36c5737c26c018dc7d5bd\\kotlinx-coroutines-slf4j-1.10.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-events-jvm\\3.1.1\\a30cb32f387fb748062224468080ee851f491c05\\ktor-events-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-websocket-serialization-jvm\\3.1.1\\248d33c173fb695ef155236fe0eba27cc313774c\\ktor-websocket-serialization-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-sse-jvm\\3.1.1\\11101fc2eb73c84e4d58074b8585a38c82ba94ba\\ktor-sse-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-http-cio-jvm\\3.1.1\\3f05d2be24056151c9c1d2700a6120411f98d7ba\\ktor-http-cio-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-serialization-kotlinx-jvm\\3.1.1\\46f60da6b64aa6aad9ee30fd41d129544808b0c3\\ktor-serialization-kotlinx-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-serialization-jvm\\3.1.1\\fa038e0d2cf6b30ee3cd2a6f3e37cc1db282e3fa\\ktor-serialization-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-websockets-jvm\\3.1.1\\871434dec03019caef590c39e19648c45b01da7d\\ktor-websockets-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-http-jvm\\3.1.1\\62e564c65bdde1c19cfc89ebd0f357f294c6cb9d\\ktor-http-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-network-jvm\\3.1.1\\3ea421be81505d9a55bb40fb62943ba15775cec9\\ktor-network-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-utils-jvm\\3.1.1\\d2d27d54bd684f2bf6fcba83f5db4aebc64a2bb1\\ktor-utils-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\io.ktor\\ktor-io-jvm\\3.1.1\\62472b01ea03cc7dda6912b30194dbc3b6c52238\\ktor-io-jvm-3.1.1.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.10.1\\fe066928754beda3d59c8282e04289546465a360\\kotlinx-coroutines-core-jvm-1.10.1.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3bc6b7247edaab2eb0bb3d6b0f0516e3\\transformed\\kermit-core-debug-runtime.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.8.0\\fe5bb37ab4a3771f14c63e0c333c98bdfeb1d7cc\\kotlinx-serialization-core-jvm-1.8.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-json-io-jvm\\1.8.0\\de4e31bfc7ddf8585418f8d4fca649feca574cdf\\kotlinx-serialization-json-io-jvm-1.8.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-json-jvm\\1.8.0\\8253bf6e8c713a3dace54493a838e0f8fd3e08fa\\kotlinx-serialization-json-jvm-1.8.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-io-core-jvm\\0.6.0\\f1d1e496fe0c6937fdb7509442b7f3e613d345d4\\kotlinx-io-core-jvm-0.6.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-io-bytestring-jvm\\0.6.0\\bb3104eef13622362179216566db2ea6a4e7ed64\\kotlinx-io-bytestring-jvm-0.6.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.1.10\\d3028429e7151d7a7c1a0d63a4f60eac86a87b91\\kotlin-stdlib-2.1.10.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.hamcrest\\hamcrest-core\\1.3\\42a25dc3219429f0e5d060061f71acb49bf010a0\\hamcrest-core-1.3.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\org.slf4j\\slf4j-api\\2.0.16\\172931663a09a1fa515567af5fbef00897d3c04\\slf4j-api-2.0.16.jar;C:\\Users\\asus\\.gradle\\caches\\modules-2\\files-2.1\\com.google.guava\\listenablefuture\\1.0\\c949a840a6acbc5268d088e47b04177bf90b3cad\\listenablefuture-1.0.jar;C:\\Users\\asus\\AndroidStudioProjects\\Kospace\\app\\build\\intermediates\\java_res\\debug\\processDebugJavaRes\\out;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\2b430a2ac82792b3d4f0b8d7007b03e7\\transformed\\navigation-common-2.8.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\e721988ee3c38d2e77bd1a9ecdaecf14\\transformed\\navigation-runtime-2.8.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\1eae05be85c7c1e87e808bd5298771c0\\transformed\\navigation-common-ktx-2.8.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\04908be7d9e7077a993c49bcc655cc09\\transformed\\navigation-runtime-ktx-2.8.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\1e82d63fa1f2a7012fb6e1b7ef67779b\\transformed\\navigation-compose-2.8.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3a4e43d448012162798f1c9e92eda277\\transformed\\material3-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3c458242a4099a0d31142c39812863ad\\transformed\\coil-compose-2.7.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\d7fd3a0393ca56b6f56df8b91615c9da\\transformed\\coil-compose-base-2.7.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0aae843f9014342b97eb38973803becc\\transformed\\coil-2.7.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6caf164b8d3d141ce473e06f9f3a293e\\transformed\\coil-base-2.7.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\27d313a8ced40326896a2be189b6bb33\\transformed\\postgrest-kt-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\162c7fd791ef57d8c9546906de83b548\\transformed\\storage-kt-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0b6972b47a7da1188055137382345631\\transformed\\auth-kt-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\7352840bfd33463fdd8bff694a44b4a3\\transformed\\supabase-kt-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\4fc684c1e81e3a7d383bb40846836022\\transformed\\material-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\813cc3b890e4c0121b061b0aee63834b\\transformed\\animation-core-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\75f181b91b77391fdb9113a557b49c1f\\transformed\\material-ripple-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f9a9b18f46dd402dfc9ef1b43bddd81b\\transformed\\animation-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\730c1a6477b1f458c9ad67256d693c51\\transformed\\foundation-layout-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\dd1138febf0252c1120b5078654bdb65\\transformed\\foundation-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\5b75dc4d58cf9b4538d7a46db329ac65\\transformed\\ui-tooling-data-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\72166b298f13d09a61030013e4225fe4\\transformed\\ui-unit-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6447a3da9288a28f1f9d58fe64d9716a\\transformed\\ui-geometry-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\ff8a52313e79e0ea1e98ee7ade295a2a\\transformed\\ui-util-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\d0f1d0bd6794ebee28bd0cc14af8ee4a\\transformed\\ui-tooling-preview-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\c118b234872f4cb591bdc8902ebe753b\\transformed\\ui-graphics-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\8d1d2561cee46017e834c166667280fd\\transformed\\ui-text-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fb4e31d43d830239d2879f472a48734c\\transformed\\emoji2-1.3.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fb4e31d43d830239d2879f472a48734c\\transformed\\emoji2-1.3.0\\jars\\libs\\repackaged.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\0e1fe4e9c550f74ee8fcf7488b008701\\transformed\\lifecycle-process-2.8.7\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\58191d817b2c05d67c34ae7d70de47fe\\transformed\\lifecycle-livedata-core-2.8.7\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\655b1780503119dc42c52a6e00fd9674\\transformed\\savedstate-ktx-1.2.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\3118d575c643ac8d3cf6edd4757106fe\\transformed\\savedstate-1.2.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\dfc11038e7f0a3a7f47bf321589f1866\\transformed\\lifecycle-viewmodel-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\e6216802a66c9c2ac3d34f9ec95f3bfa\\transformed\\lifecycle-runtime-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\31b0f3c59b35b32d5051fca5283cdf7b\\transformed\\lifecycle-viewmodel-ktx-2.8.7\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\286834965a667f3e182dae3e92cc9e4a\\transformed\\lifecycle-viewmodel-savedstate-2.8.7\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\18b5816525f8bb7869c722c2f56c5357\\transformed\\lifecycle-runtime-compose-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\264a22b26525b5e0de06e77d065ae70d\\transformed\\lifecycle-runtime-ktx-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6383058bf0d02036e971c5e072f8957c\\transformed\\lifecycle-viewmodel-compose-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f836a1d053b1eeeb2f640063bf1dfc7d\\transformed\\accompanist-drawablepainter-0.32.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\7e40d13ac3d041a2414e6d36999c09e5\\transformed\\material-icons-extended-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\fa56529ff5ee36fb5f02a3409666fde0\\transformed\\material-icons-core-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\2c7fe45cc7619b1404bc7ece91e89d81\\transformed\\ui-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\d6e3330a2c0b61f79169e38c813439eb\\transformed\\ui-tooling-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\54707a3498f67fc76bbebe2b7e714dcf\\transformed\\activity-compose-1.9.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\9afd6583ad765f47937a0f5cf4c7bc04\\transformed\\activity-ktx-1.9.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\dbbba6e5f49763b91ef85b5c9f4b44cd\\transformed\\activity-1.9.3\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f77be223254e921a34db616df0c9642a\\transformed\\autofill-1.0.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\2a930cdb75b0f898df4c0652dca7a87f\\transformed\\graphics-path-1.0.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\718c50debed080d928de3eb4c0eb8e37\\transformed\\browser-1.8.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\dd16eb040bc150a39f6a149e40adb095\\transformed\\appcompat-resources-1.6.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\5cded575c5c84647488b2e9f83e82acc\\transformed\\vectordrawable-animated-1.1.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\093831318f95bf5ff734fda678991148\\transformed\\vectordrawable-1.1.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\b8145fff0bb09acbdd78446b1d547432\\transformed\\core-1.15.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\04d2656fb19537a7401276e48ed93cda\\transformed\\customview-poolingcontainer-1.0.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\ce03ff5f97da296c17afaa129110e573\\transformed\\core-ktx-1.15.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f2ae8b1f5678823d93b6087ed62265ec\\transformed\\interpolator-1.0.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\202adfa45d0b8ba8c4c0bb7468ee55b0\\transformed\\profileinstaller-1.3.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\aebe0e85f2c503dc3ef4ee561f3e84a1\\transformed\\multiplatform-settings-no-arg-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\c9438cebb65c592140a391c3b5b140a6\\transformed\\startup-runtime-1.2.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\70ecbd2b744d580b1973f05bb12e03bc\\transformed\\tracing-1.2.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\b689a1a8b7dfbbc1a752d4a33a32c82f\\transformed\\versionedparcelable-1.1.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\e25f1fee2e1ca4842bb5ca2dddf4c233\\transformed\\runtime-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\46de6eaadb8a16c82d6d6beae2cba631\\transformed\\runtime-saveable-release\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\7f3fabaec1309ad80f1c7e5131024f8b\\transformed\\exifinterface-1.3.7\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\6594eb4642160a8026f73a4021dc232e\\transformed\\core-runtime-2.2.0\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\bd1b12ff88f5eb3a59c5fc880ef25e6f\\transformed\\annotation-experimental-1.4.1\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\b6f9bbd8969be1faaf4eaa7b67dad0e9\\transformed\\multiplatform-settings-coroutines-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\30c991b6b9915c62d8555050eab92374\\transformed\\multiplatform-settings-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\84794b89c21f9837f74a80b7632bf289\\transformed\\kermit-debug\\jars\\classes.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\f7b4e8709ab6b7fb734d58f1443d0476\\transformed\\kermit-core-debug\\jars\\classes.jar;C:\\Users\\asus\\AndroidStudioProjects\\Kospace\\app\\build\\intermediates\\compile_and_runtime_not_namespaced_r_class_jar\\debug\\processDebugResources\\R.jar;C:\\Users\\asus\\.gradle\\caches\\9.5.0\\transforms\\55f3c386c9460f185dacefe9f7d625cf\\transformed\\android.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 536870912                                 {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5832704                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122945536                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122880000                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 536870912                              {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+JAVA_HOME=C:\Program Files\Android\Android Studio\jbr
+PATH=C:/Users/asus/.gemini/antigravity/bin;C:\Users\asus\AppData\Roaming\Antigravity\bin;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\PROGRA~1\IBM\SQLLIB\BIN;C:\PROGRA~1\IBM\SQLLIB\FUNCTION;C:\PROGRA~1\IBM\SQLLIB\SAMPLES\REPL;C:\Java\jdk-1.8\bin;C:\hadoop\bin;C:\hadoop\sbin;C:\Users\asus\AppData\Local\Microsoft\WindowsApps;C:\Users\asus\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\asus\AppData\Roaming\npm;C:\Users\asus\AppData\Local\Python\bin;C:\Users\asus\AppData\Local\Programs\DockerDesktop\resources\bin
+USERNAME=asus
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 186 Stepping 3, GenuineIntel
+TMP=C:\Users\asus\AppData\Local\Temp
+TEMP=C:\Users\asus\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 0, weak refs: 0
+
+JNI global refs memory usage: 0, weak refs: 0
+
+Process memory usage:
+Resident Set Size: 14444K (0% of 16393352K total physical memory with 436888K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.9974)
+OS uptime: 4 days 2:06 hours
+Hyper-V role detected
+
+CPU: total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 186 stepping 3 microcode 0x410e, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, gfni, f16c, cet_ibt, cet_ss
+Processor Information for processor 0
+  Max Mhz: 1700, Current Mhz: 1700, Mhz Limit: 1700
+Processor Information for processor 1
+  Max Mhz: 1700, Current Mhz: 1457, Mhz Limit: 1700
+Processor Information for processor 2
+  Max Mhz: 1700, Current Mhz: 1700, Mhz Limit: 1700
+Processor Information for processor 3
+  Max Mhz: 1700, Current Mhz: 1700, Mhz Limit: 1700
+Processor Information for processor 4
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 5
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 6
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 7
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 8
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 9
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 10
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+Processor Information for processor 11
+  Max Mhz: 1700, Current Mhz: 1200, Mhz Limit: 1190
+
+Memory: 4k page, system-wide physical 16009M (426M free)
+TotalPageFile size 23429M (AvailPageFile size 222M)
+current process WorkingSet (physical memory assigned to process): 14M, peak: 14M
+current process commit charge ("private bytes"): 64M, peak: 316M
+
+vm_info: OpenJDK 64-Bit Server VM (25.0.2+-15348964-b329.117) for windows-amd64 JRE (25.0.2+-15348964-b329.117), built on 2026-05-05T18:25:19Z with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.
