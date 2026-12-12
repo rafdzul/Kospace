@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.kospace.data.model.ItemKulkas
 import com.example.kospace.data.model.User
+import com.example.kospace.data.remote.ImageUploadHelper
 import com.example.kospace.data.repository.AuthRepository
 import com.example.kospace.data.repository.KulkasRepository
 import com.example.kospace.data.repository.SupabaseAuthRepository
@@ -92,15 +93,8 @@ class KulkasViewModel(
         viewModelScope.launch {
             try {
                 val uploadedUrl = if (imageUri != null) {
-                    val bytes = withContext(Dispatchers.IO) {
-                        context.contentResolver.openInputStream(imageUri)?.use { it.readBytes() }
-                            ?: throw IllegalStateException("Gagal membaca foto dari galeri")
-                    }
-                    val mimeType = context.contentResolver.getType(imageUri)
-                    val ext = when {
-                        mimeType?.contains("png", ignoreCase = true) == true -> "png"
-                        mimeType?.contains("webp", ignoreCase = true) == true -> "webp"
-                        else -> "jpg"
+                    val (bytes, ext) = withContext(Dispatchers.IO) {
+                        ImageUploadHelper.readCompressedImageBytes(context, imageUri)
                     }
                     val fileName = "kulkas_${ownerId}_${nowMillis}.$ext"
                     withContext(Dispatchers.IO) {

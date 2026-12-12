@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.kospace.data.model.MonthPeriodHelper
 import com.example.kospace.data.model.PembayaranKos
 import com.example.kospace.data.model.User
+import com.example.kospace.data.remote.ImageUploadHelper
 import com.example.kospace.data.repository.AuthRepository
 import com.example.kospace.data.repository.PembayaranRepository
 import com.example.kospace.data.repository.SupabaseAuthRepository
@@ -69,16 +70,8 @@ class PembayaranViewModel(
         viewModelScope.launch {
             try {
                 val nowMillis = System.currentTimeMillis()
-                val bytes = withContext(Dispatchers.IO) {
-                    context.contentResolver.openInputStream(imageUri)?.use { it.readBytes() }
-                        ?: throw IllegalStateException("Gagal membaca file gambar dari galeri")
-                }
-
-                val mimeType = context.contentResolver.getType(imageUri)
-                val ext = when {
-                    mimeType?.contains("png", ignoreCase = true) == true -> "png"
-                    mimeType?.contains("webp", ignoreCase = true) == true -> "webp"
-                    else -> "jpg"
+                val (bytes, ext) = withContext(Dispatchers.IO) {
+                    ImageUploadHelper.readCompressedImageBytes(context, imageUri)
                 }
                 val fileName = "bukti_${user.id}_${nowMillis}.$ext"
 
